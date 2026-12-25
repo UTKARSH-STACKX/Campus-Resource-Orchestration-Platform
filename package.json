@@ -1,0 +1,30 @@
+{
+  "name": "campus-resource-platform",
+  "private": true,
+  "version": "0.1.0",
+  "description": "KNIT Campus Resource Orchestration Platform (mini project)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "db:up": "docker compose up -d postgres redis",
+    "db:down": "docker compose down",
+    "api:dev": "npm run dev -w apps/api",
+    "api:worker": "npm run worker -w apps/api",
+    "api:test": "npm run test -w apps/api",
+    "api:migrate": "npm run migrate -w apps/api",
+    "api:seed": "npm run seed -w apps/api",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "web:dev": "npm run dev -w apps/web",
+    "web:build": "npm run build -w apps/web",
+    "web:preview": "npm run preview -w apps/web",
+    "web:typecheck": "npm run typecheck -w apps/web",
+    "build": "npm run build --workspaces --if-present"
+  }
+}
